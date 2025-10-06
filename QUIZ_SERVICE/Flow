@@ -1,0 +1,18 @@
+Client → API Gateway → Quiz Service → (via API Gateway) → Question Service
+   ↑             ←-----------------------------←----------------------←
+   └─────────────────────────────── Response ────────────────────────┘
+
+
+1.Create Service Registry
+    -To keep track of all services and their instances
+
+2.Create API Gateway
+    - To route requests to appropriate services
+    - Register with Service Registry in property file
+
+3.Create Quiz Service
+    - Internally calls Question Service via API Gateway using Feign Client
+
+4.Create Question Service
+    - Independent service to manage questions
+
